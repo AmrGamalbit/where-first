@@ -1,7 +1,21 @@
 :root {
+  --text-primary: #e0e0e0;
   --orb-1-rgb: 0, 255, 180;
   --orb-2-rgb: 180, 80, 255;
   --orb-3-rgb: 80, 120, 255;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hover: rgba(255, 255, 255, 0.15);
+  --glass-blur: blur(12px);
+  --accent-primary: #ffd700;
+  --accent-glow: rgba(255, 215, 0, 0.3);
+  --accent-secondary: #ffaa00;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {

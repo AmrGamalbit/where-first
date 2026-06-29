@@ -16,16 +16,16 @@
   justify-content: space-between;
   width: fit-content;
   min-width: 600px;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   border-radius: 50px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--glass-blur));
   margin: 20px auto;
   padding: 0 20px;
 }
 
 .navbar-logo {
-  background: linear-gradient(135deg, #ffffff, #00fff7);
+  background: linear-gradient(135deg, #ffffff, #ffd700);
   display: flex;
   align-items: center;
   -webkit-background-clip: text;
@@ -36,7 +36,7 @@
 }
 
 .navbar-logo:hover {
-  filter: drop-shadow(0 0 12px rgba(0, 255, 247, 0.9));
+  filter: drop-shadow(0 0 12px var(--accent-glow));
   transform: scale(1.05);
   letter-spacing: 3px;
 }
@@ -61,7 +61,7 @@
 
 .navbar-link:hover {
   color: white;
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--glass-hover);
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   animation: float-glow 1.25s ease-in-out infinite;
@@ -77,7 +77,7 @@
   50% {
     transform: translateY(-3px);
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-    color: #5ac3bf;
+    color: var(--accent-primary);
   }
 }
 </style>

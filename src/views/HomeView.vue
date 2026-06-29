@@ -1,7 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import Hero from '@/components/Hero.vue'
+</script>
 
 <template>
-  <h2>This is Home</h2>
+  <Hero />
 </template>
 
 <style scoped></style>
