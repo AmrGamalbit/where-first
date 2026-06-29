@@ -19,8 +19,8 @@
   top: -100px;
   left: -100px;
   animation:
-    auroraMove1 12s ease-in-out infinite,
-    auroraColor1 8s ease-in-out infinite;
+    orbMove1 12s ease-in-out infinite,
+    orbColor1 8s ease-in-out infinite;
 }
 
 .orb-2 {
@@ -29,8 +29,8 @@
   bottom: -100px;
   right: -100px;
   animation:
-    auroraMove2 12s ease-in-out infinite,
-    auroraColor2 10s ease-in-out infinite;
+    orbMove2 12s ease-in-out infinite,
+    orbColor2 10s ease-in-out infinite;
 }
 
 .orb-3 {
@@ -39,11 +39,11 @@
   bottom: 40%;
   right: 40%;
   animation:
-    auroraMove3 12s ease-in-out infinite,
-    auroraColor3 12s ease-in-out infinite;
+    orbMove3 12s ease-in-out infinite,
+    orbColor3 12s ease-in-out infinite;
 }
 
-@keyframes auroraMove1 {
+@keyframes orbMove1 {
   0%,
   100% {
     transform: translate(0, 0) scale(1);
@@ -56,7 +56,7 @@
   }
 }
 
-@keyframes auroraMove2 {
+@keyframes orbMove2 {
   0%,
   100% {
     transform: translate(0, 0) scale(1);
@@ -69,7 +69,7 @@
   }
 }
 
-@keyframes auroraMove3 {
+@keyframes orbMove3 {
   0%,
   100% {
     transform: translate(0, 0) scale(1);
@@ -79,33 +79,33 @@
   }
 }
 
-@keyframes auroraColor1 {
+@keyframes orbColor1 {
   0%,
   100% {
-    background: rgba(0, 255, 180, 0.15);
+    background: rgba(var(--orb-1-rgb), 0.15);
   }
   50% {
-    background: rgba(0, 180, 255, 0.12);
+    background: rgba(var(--orb-1-rgb), 0.12);
   }
 }
 
-@keyframes auroraColor2 {
+@keyframes orbColor2 {
   0%,
   100% {
-    background: rgba(180, 80, 255, 0.12);
+    background: rgba(var(--orb-2-rgb), 0.12);
   }
   50% {
-    background: rgba(255, 80, 180, 0.1);
+    background: rgba(var(--orb-2-rgb), 0.1);
   }
 }
 
-@keyframes auroraColor3 {
+@keyframes orbColor3 {
   0%,
   100% {
-    background: rgba(80, 120, 255, 0.1);
+    background: rgba(var(--orb-3-rgb), 0.1);
   }
   50% {
-    background: rgba(0, 255, 200, 0.08);
+    background: rgba(var(--orb-3-rgb), 0.08);
   }
 }
 </style>
