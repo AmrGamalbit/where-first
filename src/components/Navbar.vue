@@ -1,12 +1,12 @@
 <script setup lang="ts"></script>
 <template>
   <nav class="navbar">
-    <div class="navbar-logo">WhereFirst</div>
+    <RouterLink to="/" class="navbar-logo">WhereFirst</RouterLink>
     <ul class="navbar-links">
-      <li>Explore</li>
-      <li>Compare</li>
-      <li>Trip Planner</li>
-      <li>Currency</li>
+      <RouterLink to="/explore" class="navbar-link">Explore</RouterLink>
+      <RouterLink to="/compare" class="navbar-link">Compare</RouterLink>
+      <RouterLink to="/planner" class="navbar-link">Trip Planner</RouterLink>
+      <RouterLink to="currency" class="navbar-link">Currency</RouterLink>
     </ul>
   </nav>
 </template>
@@ -49,16 +49,17 @@
   gap: 10px;
 }
 
-.navbar-links li {
+.navbar-link {
   padding: 8px 16px;
   color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
   border-radius: 20px;
   transition: all 0.3s ease;
   border: 1px solid transparent;
+  text-decoration: none;
 }
 
-.navbar-links li:hover {
+.navbar-link:hover {
   color: white;
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.25);

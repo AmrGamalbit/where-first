@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Navbar from './components/Navbar.vue'
+import { RouterView } from 'vue-router'
 </script>
 
 <template>
@@ -7,6 +8,7 @@ import Navbar from './components/Navbar.vue'
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
   <Navbar />
+  <RouterView />
 </template>
 
 <style>
