@@ -19,13 +19,16 @@ async function fetchCountryInfo(country: string) {
     if (!response.ok) {
       throw new Error(`Failed to fetch ${url} — status: ${response.status}`)
     }
-    const result = await response.json()
-    return result
+    const [country] = await response.json()
+    const countryInfo = { name: country.name, flag: country.flags.svg, capital: country.capital }
+    return countryInfo
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
+      return null
     } else {
       console.error('An unexpected error occurred', error)
+      return null
     }
   }
 }

@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import SearchSection from '@/components/SearchSection.vue'
 import { fetchBothCountries } from '@/services/countryService'
-import { ref, onMounted, watch } from 'vue'
+import { ref, watch } from 'vue'
+import SearchSection from '@/components/SearchSection.vue'
+import CountryCard from '@/components/CountryCard.vue'
+import type { CountryData } from '@/types'
 
 const route = useRoute()
-const country1Info = ref(null)
-const country2Info = ref(null)
+const country1Info = ref<CountryData | null>(null)
+const country2Info = ref<CountryData | null>(null)
 async function loadCountries(country1: string, country2: string) {
   const result = await fetchBothCountries(country1, country2)
   if (!result) return
@@ -31,9 +33,9 @@ watch(
     <p class="compare-subtitle">Find your perfect next trip</p>
   </div>
   <SearchSection />
-  <div class="cards-container">
-    <div class="info">{{ country1Info }}</div>
-    <div class="info">{{ country2Info }}</div>
+  <div class="cards-container" v-if="country1Info && country2Info">
+    <CountryCard :data="country1Info" />
+    <CountryCard :data="country2Info" />
   </div>
 </template>
 
@@ -56,14 +58,10 @@ watch(
 }
 
 .cards-container {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
-  justify-content: center;
-  align-items: center;
-  padding: 10px;
-}
-
-.info {
-  color: white;
+  max-width: 900px;
+  margin: 20px auto;
 }
 </style>
