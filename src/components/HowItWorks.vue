@@ -1,20 +1,26 @@
 <script setup lang="ts">
+import {
+  MagnifyingGlassIcon,
+  PresentationChartBarIcon,
+  CheckBadgeIcon,
+} from '@heroicons/vue/16/solid'
+
 const steps = [
   {
     id: 1,
-    icon: '🔍',
+    icon: MagnifyingGlassIcon,
     title: 'Enter two countries',
     desc: 'Type any two destinations you have in mind.',
   },
   {
     id: 2,
-    icon: '📊',
+    icon: PresentationChartBarIcon,
     title: 'We fetch the data',
     desc: 'Weather, cost, and travel conditions pulled in seconds.',
   },
   {
     id: 3,
-    icon: '✅',
+    icon: CheckBadgeIcon,
     title: 'You decide',
     desc: 'Compare side by side and pick your next adventure.',
   },
@@ -29,7 +35,12 @@ const steps = [
         class="step"
         :style="{ transitionDelay: `${1 + step.id * 0.2}s` }"
       >
-        <h3 class="step-title">{{ step.title }}</h3>
+        <div class="step-header">
+          <div class="step-icon-wrapper">
+            <component class="step-icon" :is="step.icon" />
+          </div>
+          <h3 class="step-title">{{ step.title }}</h3>
+        </div>
         <p class="step-desc">{{ step.desc }}</p>
       </div>
     </TransitionGroup>
@@ -53,6 +64,29 @@ const steps = [
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+.step-header {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.step-icon-wrapper {
+  border-radius: 50%;
+  background-color: var(--glass-bg);
+  padding: 5px;
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 0 16px var(--accent-glow);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.step-icon {
+  color: var(--text-primary);
+  width: 16px;
+  height: 16px;
 }
 
 .step-title {
