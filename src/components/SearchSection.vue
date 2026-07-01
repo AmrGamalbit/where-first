@@ -1,9 +1,21 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const props = withDefaults(defineProps<{ initial1?: string; initial2?: string }>(), {
+  initial1: '',
+  initial2: '',
+})
+const country1 = ref(props.initial1)
+const country2 = ref(props.initial2)
+</script>
 <template>
   <section>
-    <input type="text" placeholder="e.g. France" class="search-input" />
+    <input type="text" placeholder="e.g. France" class="search-input" v-model="country1" />
     <p class="vs-text">vs</p>
-    <input type="text" placeholder="e.g. Japan" class="search-input" />
-    <RouterLink to="compare" class="search-btn">Compare</RouterLink>
+    <input type="text" placeholder="e.g. Japan" class="search-input" v-model="country2" />
+    <RouterLink :to="{ path: '/compare', query: { country1, country2 } }" class="search-btn"
+      >Compare</RouterLink
+    >
   </section>
 </template>
 
