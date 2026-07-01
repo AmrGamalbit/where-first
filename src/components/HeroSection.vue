@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const isVisible = ref(false)
@@ -9,18 +9,16 @@ setTimeout(() => {
 </script>
 <template>
   <section>
-    <Transition name="bounce">
-      <h1 class="hero-title" v-if="isVisible">Where will you go <span>first?</span></h1>
+    <Transition name="bounce" appear>
+      <h1 class="hero-title">Where will you go <span>first?</span></h1>
     </Transition>
-    <Transition name="bounce" style="transition-delay: 0.5s">
-      <p class="hero-subtitle" v-if="isVisible">
+    <Transition name="bounce" appear style="transition-delay: 0.5s">
+      <p class="hero-subtitle">
         Compare destinations by weather, cost, and travel conditions — and start packing.
       </p>
     </Transition>
-    <Transition name="bounce" style="transition-delay: 0.8s">
-      <p class="hero-hint" v-if="isVisible">
-        No more <span>"I don't know, where do you want to go?"</span>
-      </p>
+    <Transition name="bounce" appear style="transition-delay: 0.8s">
+      <p class="hero-hint">No more <span>"I don't know, where do you want to go?"</span></p>
     </Transition>
   </section>
 </template>
