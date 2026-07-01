@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useRoute } from 'vue-router'
 
-const props = withDefaults(defineProps<{ initial1?: string; initial2?: string }>(), {
-  initial1: '',
-  initial2: '',
-})
-const country1 = ref(props.initial1)
-const country2 = ref(props.initial2)
+const route = useRoute()
+const country1 = ref((route.query.country1 as string) ?? '')
+const country2 = ref((route.query.country2 as string) ?? '')
 </script>
 <template>
   <section>
