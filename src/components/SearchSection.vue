@@ -1,4 +1,3 @@
-<script setup lang="ts"></script>
 <template>
   <section>
     <input type="text" placeholder="e.g. France" class="search-input" />

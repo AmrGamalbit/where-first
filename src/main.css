@@ -1,5 +1,6 @@
 :root {
   --text-primary: #e0e0e0;
+  --text-muted: rgba(255, 255, 255, 0.6);
   --orb-1-rgb: 0, 255, 180;
   --orb-2-rgb: 180, 80, 255;
   --orb-3-rgb: 80, 120, 255;

@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import HeroSection from '@/components/HeroSection.vue'
+import Hero from '@/components/Hero.vue'
 import SearchSection from '@/components/SearchSection.vue'
+import HowItWorks from '@/components/HowItWorks.vue'
 </script>
 
 <template>
-  <HeroSection />
+  <Hero />
   <SearchSection />
+  <HowItWorks />
 </template>
 
 <style scoped></style>

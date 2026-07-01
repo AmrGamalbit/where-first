@@ -25,7 +25,6 @@ setTimeout(() => {
 
 <style scoped>
 section {
-  border-radius: 40px;
   height: fit-content;
   width: 100%;
   max-width: 700px;
