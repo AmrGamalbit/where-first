@@ -1,6 +1,6 @@
 const BASE_URL = 'https://countries.dev/name/'
 
-export async function fetchBothCountries(country1: string, country2: string) {
+export async function fetchBothCountriesInfo(country1: string, country2: string) {
   try {
     const [country1Info, country2Info] = await Promise.all([
       fetchCountryInfo(country1),

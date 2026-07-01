@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import { fetchBothCountries } from '@/services/countryService'
+import { fetchBothCountriesInfo } from '@/services/countryService'
+import { fetchBothCountriesWeather } from '@/services/weatherService'
 import { ref, watch } from 'vue'
 import SearchSection from '@/components/SearchSection.vue'
 import CountryCard from '@/components/CountryCard.vue'
@@ -10,10 +11,15 @@ const route = useRoute()
 const country1Info = ref<CountryData | null>(null)
 const country2Info = ref<CountryData | null>(null)
 async function loadCountries(country1: string, country2: string) {
-  const result = await fetchBothCountries(country1, country2)
-  if (!result) return
-  country1Info.value = result.country1Info
-  country2Info.value = result.country2Info
+  const countriesInfo = await fetchBothCountriesInfo(country1, country2)
+  const countriesWeather = await fetchBothCountriesWeather(
+    countriesInfo?.country1Info?.capital,
+    countriesInfo?.country2Info?.capital,
+  )
+  console.log(countriesWeather)
+  if (!countriesInfo) return
+  country1Info.value = countriesInfo.country1Info
+  country2Info.value = countriesInfo.country2Info
 }
 
 watch(
