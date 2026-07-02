@@ -25,7 +25,7 @@
 }
 
 .navbar-logo {
-  background: linear-gradient(135deg, #ffffff, #ffd700);
+  background: linear-gradient(135deg, #ffd700, #f0f0f0 50%, #ffaa00);
   display: flex;
   align-items: center;
   -webkit-background-clip: text;
@@ -38,7 +38,7 @@
 .navbar-logo:hover {
   filter: drop-shadow(0 0 12px var(--accent-glow));
   transform: scale(1.05);
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
 .navbar-links {
@@ -65,6 +65,13 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   animation: float-glow 1.25s ease-in-out infinite;
+}
+
+.navbar-links a.router-link-active {
+  color: var(--accent-primary);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 0 12px var(--accent-glow);
 }
 
 @keyframes float-glow {
