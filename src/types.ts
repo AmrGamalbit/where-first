@@ -2,6 +2,9 @@ export interface CountryData {
   name: string
   flag: string
   capital: string
+  timezones: string[]
+  languages: string[]
+  callingCodes: string[]
 }
 
 interface CurrentWeather {

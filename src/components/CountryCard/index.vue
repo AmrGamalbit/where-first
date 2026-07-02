@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DestinationData } from '@/types'
-import CountryHeader from './CountryHeader.vue'
+import InfoSection from './InfoSection.vue'
 import WeatherSection from './WeatherSection.vue'
 
 const props = defineProps<{ data: DestinationData }>()
@@ -10,7 +10,7 @@ const weather = props.data.weather
 </script>
 <template>
   <div class="country-card">
-    <CountryHeader :country="country" />
+    <InfoSection :country="country" />
     <WeatherSection :weather="weather" />
   </div>
 </template>

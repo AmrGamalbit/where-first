@@ -27,7 +27,15 @@ async function fetchCountryInfo(country: string): Promise<CountryData | null> {
       throw new Error(`Failed to fetch ${url} — status: ${response.status}`)
     }
     const [country] = await response.json()
-    const countryInfo = { name: country.name, flag: country.flags.svg, capital: country.capital }
+    const countryInfo = {
+      name: country.name,
+      flag: country.flags.svg,
+      capital: country.capital,
+      timezones: country.timezones,
+      languages: country.languages,
+      callingCodes: country.callingCodes,
+    }
+    console.log(countryInfo)
     return countryInfo
   } catch (error) {
     if (error instanceof Error) {
