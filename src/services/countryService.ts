@@ -55,7 +55,15 @@ export async function fetchAllCountries() {
         `Failed to fetch https://countries.dev/countries — status: ${response.status}`,
       )
     }
-    return await response.json()
+    const data = await response.json()
+    return data.map((country: any) => ({
+      name: country.name,
+      flag: country.flags.svg,
+      capital: country.capital,
+      timezones: country.timezones,
+      languages: country.languages,
+      callingCodes: country.callingCodes,
+    }))
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
