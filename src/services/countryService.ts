@@ -35,8 +35,27 @@ async function fetchCountryInfo(country: string): Promise<CountryData | null> {
       languages: country.languages,
       callingCodes: country.callingCodes,
     }
-    console.log(countryInfo)
     return countryInfo
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error(error.message)
+      return null
+    } else {
+      console.error('An unexpected error occurred', error)
+      return null
+    }
+  }
+}
+
+export async function fetchAllCountries() {
+  try {
+    const response = await fetch('https://countries.dev/countries')
+    if (!response.ok) {
+      throw new Error(
+        `Failed to fetch https://countries.dev/countries — status: ${response.status}`,
+      )
+    }
+    return await response.json()
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
