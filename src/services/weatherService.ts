@@ -1,26 +1,36 @@
+import type { WeatherData } from '@/types'
+
 const SEARCH_URL = 'https://geocoding-api.open-meteo.com/v1/search'
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'
 const ARCHIVE_URL = 'https://archive-api.open-meteo.com/v1/archive'
 
-export async function fetchBothCountriesWeather(country1: string, country2: string) {
+export async function fetchBothCountriesWeather(
+  country1: string,
+  country2: string,
+): Promise<{ country1Weather: WeatherData; country2Weather: WeatherData } | null> {
   try {
     const [country1Weather, country2Weather] = await Promise.all([
       fetchCountryWeather(country1),
       fetchCountryWeather(country2),
     ])
+    if (!country1Weather || !country2Weather) return null
     return { country1Weather, country2Weather }
   } catch (error) {
     console.error(error)
+    return null
   }
 }
 
-async function fetchCountryWeather(capital: string) {
+async function fetchCountryWeather(capital: string): Promise<WeatherData | null> {
   const coords = await getCityCoordinates(capital)
-  if (!coords) return
+  if (!coords) return null
   const { lat, lon } = coords
-  const todayWeather = await fetchCountryTodayWeather(lat, lon)
-  const averageWeather = await fetchCountryAverageWeather(lat, lon)
-  return { current: todayWeather, climate: averageWeather }
+  const [todayWeather, averageWeather] = await Promise.all([
+    fetchCountryTodayWeather(lat, lon),
+    fetchCountryAverageWeather(lat, lon),
+  ])
+  if (!todayWeather || !averageWeather) return null
+  return { current: todayWeather.current, today: todayWeather.today, climate: averageWeather }
 }
 
 async function fetchCountryTodayWeather(lat: string, lon: string) {

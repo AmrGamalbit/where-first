@@ -1,18 +1,25 @@
+import type { CountryData } from '@/types'
+
 const BASE_URL = 'https://countries.dev/name/'
 
-export async function fetchBothCountriesInfo(country1: string, country2: string) {
+export async function fetchBothCountriesInfo(
+  country1: string,
+  country2: string,
+): Promise<{ country1Info: CountryData; country2Info: CountryData } | null> {
   try {
     const [country1Info, country2Info] = await Promise.all([
       fetchCountryInfo(country1),
       fetchCountryInfo(country2),
     ])
+    if (!country1Info || !country2Info) return null
     return { country1Info, country2Info }
   } catch (error) {
     console.error(error)
+    return null
   }
 }
 
-async function fetchCountryInfo(country: string) {
+async function fetchCountryInfo(country: string): Promise<CountryData | null> {
   const url = BASE_URL + country
   try {
     const response = await fetch(url)

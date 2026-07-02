@@ -5,21 +5,32 @@ import { fetchBothCountriesWeather } from '@/services/weatherService'
 import { ref, watch } from 'vue'
 import SearchSection from '@/components/SearchSection.vue'
 import CountryCard from '@/components/CountryCard.vue'
-import type { CountryData } from '@/types'
+import type { DestinationData } from '@/types'
 
 const route = useRoute()
-const country1Info = ref<CountryData | null>(null)
-const country2Info = ref<CountryData | null>(null)
+const country1Data = ref<DestinationData | null>(null)
+const country2Data = ref<DestinationData | null>(null)
 async function loadCountries(country1: string, country2: string) {
-  const countriesInfo = await fetchBothCountriesInfo(country1, country2)
-  const countriesWeather = await fetchBothCountriesWeather(
-    countriesInfo?.country1Info?.capital,
-    countriesInfo?.country2Info?.capital,
-  )
-  console.log(countriesWeather)
-  if (!countriesInfo) return
-  country1Info.value = countriesInfo.country1Info
-  country2Info.value = countriesInfo.country2Info
+  try {
+    const countriesInfo = await fetchBothCountriesInfo(country1, country2)
+    if (!countriesInfo) return
+    const countriesWeather = await fetchBothCountriesWeather(
+      countriesInfo.country1Info?.capital,
+      countriesInfo.country2Info?.capital,
+    )
+    if (!countriesWeather) return
+    console.log(countriesWeather)
+    country1Data.value = {
+      country: countriesInfo.country1Info,
+      weather: countriesWeather.country1Weather,
+    }
+    country2Data.value = {
+      country: countriesInfo.country2Info,
+      weather: countriesWeather.country2Weather,
+    }
+  } catch (error) {
+    console.log(error)
+  }
 }
 
 watch(
@@ -39,9 +50,9 @@ watch(
     <p class="compare-subtitle">Find your perfect next trip</p>
   </div>
   <SearchSection />
-  <div class="cards-container" v-if="country1Info && country2Info">
-    <CountryCard :data="country1Info" />
-    <CountryCard :data="country2Info" />
+  <div class="cards-container" v-if="country1Data && country2Data">
+    <CountryCard :data="country1Data" />
+    <CountryCard :data="country2Data" />
   </div>
 </template>
 
