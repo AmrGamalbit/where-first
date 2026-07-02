@@ -5,8 +5,6 @@
     <ul class="navbar-links">
       <RouterLink to="/explore" class="navbar-link">Explore</RouterLink>
       <RouterLink to="/compare" class="navbar-link">Compare</RouterLink>
-      <RouterLink to="/planner" class="navbar-link">Trip Planner</RouterLink>
-      <RouterLink to="currency" class="navbar-link">Currency</RouterLink>
     </ul>
   </nav>
 </template>
