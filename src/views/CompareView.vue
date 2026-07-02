@@ -11,6 +11,8 @@ const route = useRoute()
 const country1Data = ref<DestinationData | null>(null)
 const country2Data = ref<DestinationData | null>(null)
 async function loadCountries(country1: string, country2: string) {
+  country1Data.value = null
+  country2Data.value = null
   try {
     const countriesInfo = await fetchBothCountriesInfo(country1, country2)
     if (!countriesInfo) return
