@@ -1,27 +1,47 @@
-# where-first
+# WhereFirst
 
-This template should help get you started developing with Vue 3 in Vite.
+Can't decide where to go next? WhereFirst helps you compare your options and start packing.
 
-## Recommended IDE Setup
+## What is it
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+WhereFirst is a web app made with Vue.js. Enter two countries and get a side by side comparison of country info, languages, timezones, and weather conditions — everything you need to make your next trip decision.
 
-## Recommended Browser Setup
+## Features
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- 🌍 Compare two destinations side by side
+- 🌤️ Live weather data including temperature, humidity, wind and UV index
+- 📅 Monthly climate averages to find the best time to visit
+- 🗺️ Explore all countries in the Explore page
+- 💫 Glassmorphism UI with aurora background
 
-## Type Support for `.vue` Imports in TS
+## Screenshots
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+![Home Page](screenshots/home.png)
+![Compare Page](screenshots/compare.png)
+![Explore Page](screenshots/explore.png)
 
-## Customize configuration
+## Tech Stack
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- Vue 3 with Composition API
+- TypeScript
+- Vite
+- Vue Router
+- HeroIcons
+
+## APIs Used
+
+- **RestCountries** — country info, flags, languages, timezones
+- **Open-Meteo** — current weather and forecast
+- **Open-Meteo Archive** — historical climate data for monthly averages
+- **Open-Meteo Geocoding** — convert capital city names to coordinates
+
+## Roadmap
+
+- [ ] Currency converter
+- [ ] Trip planner with budget estimator
+- [ ] Search and filter on Explore page
+- [ ] Winner recommendation on Compare page
+- [ ] Mobile responsive design
 
 ## Project Setup
 
