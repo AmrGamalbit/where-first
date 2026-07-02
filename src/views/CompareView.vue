@@ -4,7 +4,7 @@ import { fetchBothCountriesInfo } from '@/services/countryService'
 import { fetchBothCountriesWeather } from '@/services/weatherService'
 import { ref, watch } from 'vue'
 import SearchSection from '@/components/SearchSection.vue'
-import CountryCard from '@/components/CountryCard.vue'
+import CountryCard from '@/components/CountryCard/index.vue'
 import type { DestinationData } from '@/types'
 
 const route = useRoute()
@@ -19,7 +19,6 @@ async function loadCountries(country1: string, country2: string) {
       countriesInfo.country2Info?.capital,
     )
     if (!countriesWeather) return
-    console.log(countriesWeather)
     country1Data.value = {
       country: countriesInfo.country1Info,
       weather: countriesWeather.country1Weather,
@@ -80,5 +79,6 @@ watch(
   gap: 20px;
   max-width: 900px;
   margin: 20px auto;
+  align-items: start;
 }
 </style>
